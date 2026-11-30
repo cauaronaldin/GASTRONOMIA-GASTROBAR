@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o Paineiras Gastrobar, uma experiência gastronômica especial em Rio Verde - GO.">
+    <title>Paineiras Gastrobar | Sabor que reúne pessoas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --verde: #203D32;
+            --dourado: #D5B77B;
+            --creme: #F4E8CE;
+            --marrom: #542F24;
+            --branco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--creme);
+            color: var(--verde);
+        }
+
+        header {
+            width: 100%;
+            background: var(--verde);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--dourado);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--creme);
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--dourado);
+        }
+
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                linear-gradient(rgba(20,35,28,.70), rgba(20,35,28,.75)),
+                url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800') center/cover;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 7vw, 75px);
+            color: var(--dourado);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--dourado);
+            color: var(--verde);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--creme);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 45px;
+            line-height: 1.8;
+            color: #66594B;
+        }
+
+        .destaques {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .prato {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .prato:hover {
+            transform: translateY(-8px);
+        }
+
+        .prato img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .prato-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .prato-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .prato-info p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .sobre {
+            background: var(--verde);
+            color: var(--creme);
+            text-align: center;
+        }
+
+        .sobre .section-title {
+            color: var(--dourado);
+        }
+
+        .sobre p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 2;
+        }
+
+        .contato {
+            text-align: center;
+        }
+
+        .contato-info {
+            margin-top: 25px;
+            line-height: 2.2;
+        }
+
+        footer {
+            background: #172D24;
+            color: var(--creme);
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer strong {
+            color: var(--dourado);
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 10px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .destaques {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .section-title {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        PAINEIRAS
+        <span>GASTROBAR</span>
+    </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Destaques</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Paineiras Gastrobar</h1>
+            <p>
+                Uma experiência gastronômica especial,
+                feita para reunir pessoas e criar bons momentos.
+            </p>
+            <a href="#cardapio" class="btn">Conheça nosso espaço</a>
+        </div>
+    </section>
+
+    <section id="cardapio">
+        <h2 class="section-title">Experiência gastronômica</h2>
+        <p class="section-description">
+            Descubra sabores, momentos e experiências
+            em um ambiente pensado para você.
+        </p>
+
+        <div class="destaques">
+
+            <article class="prato">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" alt="Prato de carne">
+                <div class="prato-info">
+                    <h3>Gastronomia</h3>
+                    <p>Sabores especiais para tornar cada refeição inesquecível.</p>
+                </div>
+            </article>
+
+            <article class="prato">
+                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800" alt="Comida japonesa">
+                <div class="prato-info">
+                    <h3>Comida japonesa</h3>
+                    <p>Uma experiência gastronômica cheia de sabor e personalidade.</p>
+                </div>
+            </article>
+
+            <article class="prato">
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?w=800" alt="Mesa com comida">
+                <div class="prato-info">
+                    <h3>Bons momentos</h3>
+                    <p>Um espaço para aproveitar com amigos e família.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+        <h2 class="section-title">Sobre o Paineiras</h2>
+        <p>
+            O Paineiras Gastrobar é um espaço gastronômico
+            localizado em Rio Verde, Goiás. Nosso projeto
+            apresenta a identidade do estabelecimento,
+            valorizando a gastronomia, o ambiente e a
+            experiência dos clientes.
+        </p>
+    </section>
+
+    <section class="contato" id="contato">
+        <h2 class="section-title">Venha nos conhecer</h2>
+        <p class="section-description">
+            Será um prazer receber você!
+        </p>
+
+        <div class="contato-info">
+            <p><strong>Localização:</strong> Rio Verde - GO</p>
+            <p><strong>Estabelecimento:</strong> Paineiras Gastrobar</p>
+            <p>Endereço completo e contatos: informações a confirmar.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>PAINEIRAS GASTROBAR</strong></p>
+    <p>Sabor que reúne pessoas.</p>
+    <br>
+    <p>Projeto acadêmico | Rio Verde - GO</p>
+</footer>
+
+<a href="#contato" class="whatsapp">Entre em contato</a>
+
+</body>
+</html>
